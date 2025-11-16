@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHILDFUND - Inicio</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>CHILDFUND</h1>
+            <p>Plataforma para Emprendedores con IA</p>
+        </div>
+    </header>
+    
+    <nav class="main-nav">
+        <div class="container">
+            <a href="index.html" class="active">Inicio</a>
+            <a href="registro.html">Registro</a>
+            <a href="diagnostico.html">Diagnóstico</a>
+            <a href="comentarios.html">Comentarios</a>
+            <a href="perfil.html">Perfil</a>
+            <a href="notificaciones.html">Notificaciones</a>
+            <a href="colaborador.html">Colaborador</a>
+        </div>
+    </nav>
+    
+    <main class="container">
+        <section id="video">
+            <h2>Presentación del Programa</h2>
+            <div class="video-container">
+                <iframe width="100%" height="400" src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                        title="Presentación CHILDFUND" frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                </iframe>
+            </div>
+            <div class="audio-container">
+                <p>Música de fondo:</p>
+                <audio controls>
+                    <source src="#" type="audio/mpeg">
+                    Tu navegador no soporta el elemento de audio.
+                </audio>
+            </div>
+            <div class="graphics">
+                <div class="graphic-item">
+                    <div class="graphic-circle" id="graphic1"></div>
+                    <p>Registro</p>
+                </div>
+                <div class="graphic-item">
+                    <div class="graphic-circle" id="graphic2"></div>
+                    <p>Diagnóstico</p>
+                </div>
+                <div class="graphic-item">
+                    <div class="graphic-circle" id="graphic3"></div>
+                    <p>Perfil</p>
+                </div>
+                <div class="graphic-item">
+                    <div class="graphic-circle" id="graphic4"></div>
+                    <p>Aprendizaje</p>
+                </div>
+            </div>
+            <p class="description">Gr&aacute;ficos animados explican el proceso: Registro → Diagnóstico → Perfil → Aprendizaje.</p>
+        </section>
+        
+        <section id="features">
+            <h2>Funcionalidades Principales</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Registro Intuitivo</h3>
+                    <p>Completa tus datos personales y de negocio de forma sencilla.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Diagnóstico Personalizado</h3>
+                    <p>Evalúa tus conocimientos con preguntas adaptadas a tu nivel.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Perfil Empresarial</h3>
+                    <p>Crea y actualiza tu perfil basado en tus interacciones.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Comunidad Activa</h3>
+                    <p>Comparte dudas y recomendaciones con otros emprendedores.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 CHILDFUND - Plataforma para Emprendedores</p>
+        </div>
+    </footer>
+    
+    <!-- Chatbot IA -->
+    <div id="chatbot">
+        <div id="chatbot-toggle" onclick="toggleChat()">
+            <span>IA Asistente</span>
+        </div>
+        <div id="chat-window">
+            <div id="chat-header">
+                <h3>Asistente IA</h3>
+                <button id="close-chat" onclick="toggleChat()">×</button>
+            </div>
+            <div id="chat-messages">
+                <div class="message bot-message">
+                    <p>¡Hola! Soy tu asistente IA de CHILDFUND. ¿En qué puedo ayudarte hoy?</p>
+                </div>
+            </div>
+            <div id="chat-input-container">
+                <input type="text" id="chat-input" placeholder="Escribe tu pregunta...">
+                <button id="send-button" onclick="sendMessage()">Enviar</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro - CHILDFUND</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>CHILDFUND</h1>
+            <p>Plataforma para Emprendedores con IA</p>
+        </div>
+    </header>
+    
+    <nav class="main-nav">
+        <div class="container">
+            <a href="index.html">Inicio</a>
+            <a href="registro.html" class="active">Registro</a>
+            <a href="diagnostico.html">Diagnóstico</a>
+            <a href="comentarios.html">Comentarios</a>
+            <a href="perfil.html">Perfil</a>
+            <a href="notificaciones.html">Notificaciones</a>
+            <a href="colaborador.html">Colaborador</a>
+        </div>
+    </nav>
+    
+    <main class="container">
+        <div class="form-container">
+            <h1>Registro Intuitivo</h1>
+            <p>La IA te guía: Completa los campos para continuar.</p>
+            
+            <form id="registro-form">
+                <div class="form-group">
+                    <label for="nombre">Nombre completo:</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="negocio">Nombre de tu negocio:</label>
+                    <input type="text" id="negocio" name="negocio" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="ubicacion">Ubicación:</label>
+                    <input type="text" id="ubicacion" name="ubicacion" required>
+                </div>
+                
+                <button type="submit" class="btn btn-block">Registrar</button>
+            </form>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 CHILDFUND - Plataforma para Emprendedores</p>
+        </div>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>

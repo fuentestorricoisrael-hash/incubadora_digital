@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notificaciones - CHILDFUND</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>CHILDFUND</h1>
+            <p>Plataforma para Emprendedores con IA</p>
+        </div>
+    </header>
+    
+    <nav class="main-nav">
+        <div class="container">
+            <a href="index.html">Inicio</a>
+            <a href="registro.html">Registro</a>
+            <a href="diagnostico.html">Diagnóstico</a>
+            <a href="comentarios.html">Comentarios</a>
+            <a href="perfil.html">Perfil</a>
+            <a href="notificaciones.html" class="active">Notificaciones</a>
+            <a href="colaborador.html">Colaborador</a>
+        </div>
+    </nav>
+    
+    <main class="container">
+        <div class="notificaciones-header">
+            <h1>Notificaciones</h1>
+            <div class="notificaciones-actions">
+                <button onclick="marcarTodasLeidas()" class="btn">Marcar Todas como Leídas</button>
+                <button onclick="generarNotificacionIA()" class="btn btn-secondary">Simular Nueva Notificación IA</button>
+                <button onclick="filtrarNotificaciones('todas')" class="btn">Todas</button>
+                <button onclick="filtrarNotificaciones('no-leidas')" class="btn">No Leídas</button>
+            </div>
+        </div>
+        
+        <div class="filtros">
+            <span class="filtro active" data-filtro="todas">Todas</span>
+            <span class="filtro" data-filtro="evento">Eventos</span>
+            <span class="filtro" data-filtro="comunidad">Comunidades</span>
+            <span class="filtro" data-filtro="fecha">Recordatorios</span>
+            <span class="filtro" data-filtro="ia">IA</span>
+        </div>
+        
+        <div id="notificaciones-lista">
+            <!-- Las notificaciones se cargan dinámicamente con JavaScript -->
+        </div>
+        
+        <div class="sin-notificaciones" id="sin-notificaciones" style="display: none;">
+            <div class="empty-state">
+                <h3>No hay notificaciones</h3>
+                <p>Cuando tengas nuevas notificaciones, aparecerán aquí.</p>
+                <button onclick="generarNotificacionesEjemplo()" class="btn">Generar Notificaciones de Ejemplo</button>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 CHILDFUND - Plataforma para Emprendedores</p>
+        </div>
+    </footer>
+
+    <!-- Chatbot IA -->
+    <div id="chatbot">
+        <div id="chatbot-toggle" onclick="toggleChat()">
+            <span>IA Asistente</span>
+        </div>
+        <div id="chat-window">
+            <div id="chat-header">
+                <h3>Asistente IA</h3>
+                <button id="close-chat" onclick="toggleChat()">×</button>
+            </div>
+            <div id="chat-messages">
+                <div class="message bot-message">
+                    <p>¡Hola! Aquí puedes ver todas tus notificaciones importantes. ¿Necesitas ayuda con alguna?</p>
+                </div>
+            </div>
+            <div id="chat-input-container">
+                <input type="text" id="chat-input" placeholder="Escribe tu pregunta...">
+                <button id="send-button" onclick="sendMessage()">Enviar</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+    <script>
+        // Funciones específicas para notificaciones.html
+        let filtroActual = 'todas';
+        
+        function marcarTodasLeidas() {
+            let notificaciones = JSON.parse(localStorage.getItem('childfundNotificaciones')) || [];
+            notificaciones.forEach(notif => notif.leida = true);
+            localStorage.setItem('childfundNotificaciones', JSON.stringify(notificaciones));
+            cargarNotificaciones();
+            alert('Todas las notificaciones marcadas como leídas');
+        }
+        
+        function generarNotificacionIA() {
+            const notificacionesIA = [
+                {
+                    tipo: "ia",
+                    titulo: "Nueva Recomendación Personalizada",
+                    contenido: "Basado en tu perfil, hemos identificado oportunidades en el mercado local que podrías explorar.",
+                    fecha: new Date().toISOString().split('T')[0],
+                    leida: false
+                },
+                {
+                    tipo: "ia",
+                    titulo: "Análisis de Competencia Actualizado",
+                    contenido: "Tu análisis de competencia ha sido actualizado con nueva información del mercado.",
+                    fecha: new Date().toISOString().split('T')[0],
+                    leida: false
+                },
+                {
+                    tipo: "ia",
+                    titulo: "Sugerencia de Contenido",
+                    contenido: "Te recomendamos revisar nuestro nuevo contenido sobre estrategias de precios.",
+                    fecha: new Date().toISOString().split('T')[0],
+                    leida: false
+                }
+            ];
+            
+            const nuevaNotificacion = notificacionesIA[Math.floor(Math.random() * notificacionesIA.length)];
+            
+            let notificaciones = JSON.parse(localStorage.getItem('childfundNotificaciones')) || [];
+            notificaciones.unshift(nuevaNotificacion);
+            localStorage.setItem('childfundNotificaciones', JSON.stringify(notificaciones));
+            
+            cargarNotificaciones();
+            alert('Nueva notificación de IA generada');
+        }
+        
+        function filtrarNotificaciones(filtro) {
+            filtroActual = filtro;
+            
+            // Actualizar filtros activos
+            document.querySelectorAll('.filtro').forEach(f => f.classList.remove('active'));
+            document.querySelector(`.filtro[data-filtro="${filtro}"]`).classList.add('active');
+            
+            cargarNotificaciones();
+        }
+        
+        function marcarComoLeida(id) {
+            let notificaciones = JSON.parse(localStorage.getItem('childfundNotificaciones')) || [];
+            if (notificaciones[id]) {
+                notificaciones[id].leida = true;
+                localStorage.setItem('childfundNotificaciones', JSON.stringify(notificaciones));
+                cargarNotificaciones();
+            }
+        }
+        
+        function eliminarNotificacion(id) {
+            let notificaciones = JSON.parse(localStorage.getItem('childfundNotificaciones')) || [];
+            notificaciones.splice(id, 1);
+            localStorage.setItem('childfundNotificaciones', JSON.stringify(notificaciones));
+            cargarNotificaciones();
+        }
+        
+        function generarNotificacionesEjemplo() {
+            const notificacionesEjemplo = [
+                {
+                    tipo: "evento",
+                    titulo: "Webinar: Finanzas para Emprendedores",
+                    contenido: "No te pierdas nuestro webinar gratuito sobre gestión financiera este viernes a las 18:00.",
+                    fecha: "2023-11-20",
+                    leida: false
+                },
+                {
+                    tipo: "comunidad",
+                    titulo: "Te han invitado a una comunidad",
+                    contenido: "Has sido invitado a unirte a la comunidad 'Emprendedores Sustentables'.",
+                    fecha: "2023-11-18",
+                    leida: false
+                },
+                {
+                    tipo: "fecha",
+                    titulo: "Tu diagnóstico está incompleto",
+                    contenido: "Completa tu diagnóstico para obtener recomendaciones más precisas.",
+                    fecha: "2023-11-16",
+                    leida: true
+                }
+            ];
+            
+            let notificacionesActuales = JSON.parse(localStorage.getItem('childfundNotificaciones')) || [];
+            notificacionesEjemplo.forEach(notif => notificacionesActuales.unshift(notif));
+            localStorage.setItem('childfundNotificaciones', JSON.stringify(notificacionesActuales));
+            
+            cargarNotificaciones();
+        }
+        
+        // Sobrescribir la función cargarNotificaciones para incluir filtros
+        const originalCargarNotificaciones = window.cargarNotificaciones;
+        window.cargarNotificaciones = function() {
+            const listaNotificaciones = document.getElementById('notificaciones-lista');
+            const sinNotificaciones = document.getElementById('sin-notificaciones');
+            
+            let notificaciones = JSON.parse(localStorage.getItem('childfundNotificaciones')) || [];
+            
+            // Aplicar filtro
+            if (filtroActual !== 'todas') {
+                if (filtroActual === 'no-leidas') {
+                    notificaciones = notificaciones.filter(notif => !notif.leida);
+                } else {
+                    notificaciones = notificaciones.filter(notif => notif.tipo === filtroActual);
+                }
+            }
+            
+            if (notificaciones.length === 0) {
+                listaNotificaciones.innerHTML = '';
+                sinNotificaciones.style.display = 'block';
+                return;
+            }
+            
+            sinNotificaciones.style.display = 'none';
+            
+            let html = '';
+            notificaciones.forEach((notificacion, index) => {
+                const leidaClass = notificacion.leida ? 'leida' : 'no-leida';
+                const icono = obtenerIcono(notificacion.tipo);
+                
+                html += `
+                    <div class="notificacion ${notificacion.tipo} ${leidaClass}" id="notif-${index}">
+                        <div class="notificacion-header">
+                            <div class="notificacion-icono">${icono}</div>
+                            <h3>${notificacion.titulo}</h3>
+                            <div class="notificacion-acciones">
+                                <button onclick="marcarComoLeida(${index})" class="btn-small">✓</button>
+                                <button onclick="eliminarNotificacion(${index})" class="btn-small btn-danger">×</button>
+                            </div>
+                        </div>
+                        <p>${notificacion.contenido}</p>
+                        <div class="notificacion-footer">
+                            <span class="fecha">${notificacion.fecha}</span>
+                            <span class="tipo">${notificacion.tipo.toUpperCase()}</span>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            listaNotificaciones.innerHTML = html;
+        };
+        
+        function obtenerIcono(tipo) {
+            const iconos = {
+                'evento': '📅',
+                'comunidad': '👥',
+                'fecha': '⏰',
+                'ia': '🤖'
+            };
+            return iconos[tipo] || '🔔';
+        }
+        
+        // Estilos adicionales para notificaciones
+        const style = document.createElement('style');
+        style.textContent = `
+            .notificaciones-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 15px;
+                margin-bottom: 20px;
+            }
+            
+            .notificaciones-actions {
+                display: flex;
+                gap: 10px;
+                flex-wrap: wrap;
+            }
+            
+            .filtros {
+                display: flex;
+                gap: 10px;
+                margin-bottom: 20px;
+                flex-wrap: wrap;
+            }
+            
+            .filtro {
+                padding: 8px 16px;
+                background: #f1f1f1;
+                border-radius: 20px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                font-size: 0.9rem;
+            }
+            
+            .filtro.active {
+                background: #4CAF50;
+                color: white;
+            }
+            
+            .filtro:hover {
+                background: #e0e0e0;
+            }
+            
+            .filtro.active:hover {
+                background: #3d8b40;
+            }
+            
+            .notificacion {
+                position: relative;
+                transition: all 0.3s ease;
+            }
+            
+            .notificacion.leida {
+                opacity: 0.7;
+            }
+            
+            .notificacion-header {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin-bottom: 10px;
+            }
+            
+            .notificacion-icono {
+                font-size: 1.2rem;
+            }
+            
+            .notificacion-acciones {
+                margin-left: auto;
+                display: flex;
+                gap: 5px;
+            }
+            
+            .btn-small {
+                padding: 5px 10px;
+                font-size: 0.8rem;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+            }
+            
+            .btn-danger {
+                background: #f44336;
+                color: white;
+            }
+            
+            .btn-danger:hover {
+                background: #d32f2f;
+            }
+            
+            .notificacion-footer {
+                display: flex;
+                justify-content: space-between;
+                margin-top: 10px;
+                font-size: 0.8rem;
+                color: #666;
+            }
+            
+            .empty-state {
+                text-align: center;
+                padding: 40px;
+                background: white;
+                border-radius: 8px;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            
+            .empty-state h3 {
+                color: #666;
+                margin-bottom: 10px;
+            }
+            
+            @media (max-width: 768px) {
+                .notificaciones-header {
+                    flex-direction: column;
+                    align-items: stretch;
+                }
+                
+                .notificaciones-actions {
+                    justify-content: center;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Inicializar filtros
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.filtro').forEach(filtro => {
+                filtro.addEventListener('click', function() {
+                    filtrarNotificaciones(this.dataset.filtro);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

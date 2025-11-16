@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil - CHILDFUND</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>CHILDFUND</h1>
+            <p>Plataforma para Emprendedores con IA</p>
+        </div>
+    </header>
+    
+    <nav class="main-nav">
+        <div class="container">
+            <a href="index.html">Inicio</a>
+            <a href="registro.html">Registro</a>
+            <a href="diagnostico.html">Diagnóstico</a>
+            <a href="comentarios.html">Comentarios</a>
+            <a href="perfil.html" class="active">Perfil</a>
+            <a href="notificaciones.html">Notificaciones</a>
+            <a href="colaborador.html">Colaborador</a>
+        </div>
+    </nav>
+    
+    <main class="container">
+        <h1>Tu Perfil Empresarial</h1>
+        <p>Perfil generado dinámicamente por IA basado en tus interacciones y diagnóstico.</p>
+        
+        <div id="perfil-info">
+            <!-- El perfil se carga dinámicamente con JavaScript -->
+        </div>
+        
+        <div class="perfil-actions">
+            <button onclick="modificarPerfil()" class="btn">Modificar Perfil</button>
+            <button onclick="generarRecomendaciones()" class="btn btn-secondary">Generar Nuevas Recomendaciones IA</button>
+            <button onclick="exportarPerfil()" class="btn">Exportar Perfil</button>
+            <button onclick="simularActualizacionIA()" class="btn">Actualizar Conocimiento IA</button>
+        </div>
+        
+        <div class="estadisticas">
+            <h2>Estadísticas de Progreso</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Nivel Actual</h3>
+                    <div class="stat-value" id="nivel-actual">-</div>
+                    <p>Basado en tu diagnóstico</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Preguntas Respondidas</h3>
+                    <div class="stat-value" id="preguntas-respondidas">0</div>
+                    <p>En el diagnóstico</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Días Activo</h3>
+                    <div class="stat-value" id="dias-activo">1</div>
+                    <p>En la plataforma</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Recomendaciones</h3>
+                    <div class="stat-value" id="total-recomendaciones">0</div>
+                    <p>Generadas por IA</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 CHILDFUND - Plataforma para Emprendedores</p>
+        </div>
+    </footer>
+
+    <!-- Chatbot IA -->
+    <div id="chatbot">
+        <div id="chatbot-toggle" onclick="toggleChat()">
+            <span>IA Asistente</span>
+        </div>
+        <div id="chat-window">
+            <div id="chat-header">
+                <h3>Asistente IA</h3>
+                <button id="close-chat" onclick="toggleChat()">×</button>
+            </div>
+            <div id="chat-messages">
+                <div class="message bot-message">
+                    <p>¡Hola! Aquí puedes ver y gestionar tu perfil empresarial. ¿Necesitas ayuda para interpretar alguna métrica?</p>
+                </div>
+            </div>
+            <div id="chat-input-container">
+                <input type="text" id="chat-input" placeholder="Escribe tu pregunta...">
+                <button id="send-button" onclick="sendMessage()">Enviar</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+    <script>
+        // Funciones específicas para perfil.html
+        function generarRecomendaciones() {
+            const recomendaciones = [
+                "Te recomiendo enfocarte en estrategias de marketing digital para llegar a más clientes.",
+                "Considera diversificar tus productos/servicios para reducir dependencia de un solo ingreso.",
+                "Podrías optimizar tus procesos operativos para mejorar la eficiencia y reducir costos.",
+                "Explora oportunidades de colaboración con otros emprendedores de tu sector.",
+                "Invierte en tu desarrollo profesional con cursos especializados en tu industria."
+            ];
+            
+            const recomendacionAleatoria = recomendaciones[Math.floor(Math.random() * recomendaciones.length)];
+            
+            // Guardar en el perfil del usuario
+            let userData = JSON.parse(localStorage.getItem('childfundUser')) || {};
+            userData.recomendaciones = recomendacionAleatoria;
+            userData.ultimaRecomendacion = new Date().toISOString().split('T')[0];
+            localStorage.setItem('childfundUser', JSON.stringify(userData));
+            
+            // Recargar el perfil
+            cargarPerfil();
+            actualizarEstadisticas();
+            
+            alert('Nuevas recomendaciones generadas: ' + recomendacionAleatoria);
+        }
+        
+        function exportarPerfil() {
+            const userData = JSON.parse(localStorage.getItem('childfundUser')) || {};
+            const datosPerfil = `
+PERFIL EMPRESARIAL - CHILDFUND
+===============================
+
+INFORMACIÓN PERSONAL:
+-------------------
+Nombre: ${userData.nombre || 'No especificado'}
+Email: ${userData.email || 'No especificado'}
+Negocio: ${userData.negocio || 'No especificado'}
+Ubicación: ${userData.ubicacion || 'No especificado'}
+
+DIAGNÓSTICO:
+-----------
+Nivel: ${userData.nivel || 'No evaluado'}
+Fecha de evaluación: ${userData.fechaDiagnostico || 'No especificada'}
+Preguntas respondidas: ${userData.diagnostico ? Object.keys(userData.diagnostico).length : 0}
+
+RECOMENDACIONES IA:
+------------------
+${userData.recomendaciones || 'No hay recomendaciones generadas aún.'}
+
+Generado el: ${new Date().toLocaleDateString('es-ES')}
+            `;
+            
+            // Crear y descargar archivo
+            const blob = new Blob([datosPerfil], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `perfil_childfund_${userData.nombre || 'usuario'}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+        
+        function actualizarEstadisticas() {
+            const userData = JSON.parse(localStorage.getItem('childfundUser')) || {};
+            
+            document.getElementById('nivel-actual').textContent = userData.nivel || 'Sin evaluar';
+            document.getElementById('preguntas-respondidas').textContent = 
+                userData.diagnostico ? Object.keys(userData.diagnostico).length : 0;
+            document.getElementById('total-recomendaciones').textContent = 
+                userData.recomendaciones ? '1+' : '0';
+            
+            // Calcular días activo
+            if (userData.fechaRegistro) {
+                const fechaRegistro = new Date(userData.fechaRegistro);
+                const hoy = new Date();
+                const diffTime = Math.abs(hoy - fechaRegistro);
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                document.getElementById('dias-activo').textContent = diffDays;
+            }
+        }
+        
+        // Estilos adicionales para perfil
+        const style = document.createElement('style');
+        style.textContent = `
+            .perfil-actions {
+                display: flex;
+                gap: 10px;
+                flex-wrap: wrap;
+                margin: 20px 0;
+                justify-content: center;
+            }
+            
+            .estadisticas {
+                margin-top: 40px;
+            }
+            
+            .stats-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 20px;
+                margin-top: 20px;
+            }
+            
+            .stat-card {
+                background: white;
+                padding: 25px;
+                border-radius: 8px;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                text-align: center;
+            }
+            
+            .stat-card h3 {
+                color: #4CAF50;
+                margin-bottom: 15px;
+                font-size: 1.1rem;
+            }
+            
+            .stat-value {
+                font-size: 2.5rem;
+                font-weight: bold;
+                color: #2E7D32;
+                margin-bottom: 10px;
+            }
+            
+            .stat-card p {
+                color: #666;
+                font-size: 0.9rem;
+            }
+            
+            @media (max-width: 768px) {
+                .perfil-actions {
+                    flex-direction: column;
+                }
+                
+                .perfil-actions .btn {
+                    width: 100%;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Inicializar estadísticas cuando se carga la página
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(actualizarEstadisticas, 100);
+        });
+    </script>
+</body>
+</html>

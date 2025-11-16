@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Diagnóstico - CHILDFUND</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>CHILDFUND</h1>
+            <p>Plataforma para Emprendedores con IA</p>
+        </div>
+    </header>
+    
+    <nav class="main-nav">
+        <div class="container">
+            <a href="index.html">Inicio</a>
+            <a href="registro.html">Registro</a>
+            <a href="diagnostico.html" class="active">Diagnóstico</a>
+            <a href="comentarios.html">Comentarios</a>
+            <a href="perfil.html">Perfil</a>
+            <a href="notificaciones.html">Notificaciones</a>
+            <a href="colaborador.html">Colaborador</a>
+        </div>
+    </nav>
+    
+    <main class="container">
+        <h1>Diagnóstico de Conocimiento</h1>
+        <p>Elige preguntas electivas por nivel (5 por nivel, responde al menos 1).</p>
+        
+        <div id="preguntas">
+            <!-- Las preguntas se generan dinámicamente con JavaScript -->
+        </div>
+        
+        <button onclick="evaluarDiagnostico()" class="btn">Evaluar</button>
+        <button onclick="simularActualizacionIA()" class="btn btn-secondary">Actualizar Conocimiento IA</button>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 CHILDFUND - Plataforma para Emprendedores</p>
+        </div>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>

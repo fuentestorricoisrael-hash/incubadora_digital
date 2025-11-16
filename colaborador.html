@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colaborador - CHILDFUND</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>CHILDFUND</h1>
+            <p>Plataforma para Emprendedores con IA</p>
+        </div>
+    </header>
+    
+    <nav class="main-nav">
+        <div class="container">
+            <a href="index.html">Inicio</a>
+            <a href="registro.html">Registro</a>
+            <a href="diagnostico.html">Diagnóstico</a>
+            <a href="comentarios.html">Comentarios</a>
+            <a href="perfil.html">Perfil</a>
+            <a href="notificaciones.html">Notificaciones</a>
+            <a href="colaborador.html" class="active">Colaborador</a>
+        </div>
+    </nav>
+    
+    <main class="container">
+        <div class="form-container">
+            <h1>Únete como Colaborador</h1>
+            <p class="subtitle">Comparte tu experiencia y conocimientos con otros emprendedores</p>
+            
+            <div class="beneficios-colaborador">
+                <h3>Beneficios de ser Colaborador:</h3>
+                <ul>
+                    <li>✅ Visibilidad en nuestra comunidad de emprendedores</li>
+                    <li>✅ Oportunidades de networking</li>
+                    <li>✅ Acceso a recursos exclusivos</li>
+                    <li>✅ Posibilidad de monetizar tu expertise</li>
+                    <li>✅ Contribuir al crecimiento del ecosistema emprendedor</li>
+                </ul>
+            </div>
+            
+            <form id="colaborador-form">
+                <div class="form-group">
+                    <label for="nombre-completo">Nombre completo:</label>
+                    <input type="text" id="nombre-completo" name="nombre-completo" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email profesional:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="telefono">Teléfono de contacto:</label>
+                    <input type="tel" id="telefono" name="telefono" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="experiencia">Años de experiencia:</label>
+                    <select id="experiencia" name="experiencia" required>
+                        <option value="">Selecciona...</option>
+                        <option value="1-3">1-3 años</option>
+                        <option value="3-5">3-5 años</option>
+                        <option value="5-10">5-10 años</option>
+                        <option value="10+">Más de 10 años</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="especialidad">Área de especialidad:</label>
+                    <select id="especialidad" name="especialidad" required>
+                        <option value="">Selecciona tu especialidad...</option>
+                        <option value="marketing">Marketing Digital</option>
+                        <option value="finanzas">Finanzas y Contabilidad</option>
+                        <option value="ventas">Ventas y Comercialización</option>
+                        <option value="tecnologia">Tecnología y TI</option>
+                        <option value="operaciones">Operaciones y Logística</option>
+                        <option value="rrhh">Recursos Humanos</option>
+                        <option value="legal">Aspectos Legales</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="dedicacion">Dedicación disponible:</label>
+                    <select id="dedicacion" name="dedicacion" required>
+                        <option value="">Selecciona...</option>
+                        <option value="horas-semana">Horas por semana</option>
+                        <option value="medio-tiempo">Medio tiempo</option>
+                        <option value="tiempo-completo">Tiempo completo</option>
+                        <option value="proyectos-especificos">Proyectos específicos</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="talleres">Talleres o servicios que puedes ofrecer:</label>
+                    <textarea id="talleres" name="talleres" placeholder="Describe los talleres, mentorías o servicios que puedes proporcionar..." required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="experiencia-previa">Experiencia previa como colaborador/mentor:</label>
+                    <textarea id="experiencia-previa" name="experiencia-previa" placeholder="Describe tu experiencia previa en mentoría, talleres o colaboraciones..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="linkedin">Perfil de LinkedIn (opcional):</label>
+                    <input type="url" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/tu-perfil">
+                </div>
+                
+                <div class="form-group">
+                    <label>Confirmar ubicación para eventos presenciales:</label>
+                    <button type="button" onclick="confirmarGPS()" class="btn btn-block" style="margin-bottom: 10px;">
+                        📍 Confirmar Mi Ubicación GPS
+                    </button>
+                    <small>Usaremos esta información para conectarte con emprendedores en tu zona</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="documentos">Subir CV o documentos de respaldo:</label>
+                    <input type="file" id="documentos" name="documentos" accept=".pdf,.doc,.docx" multiple>
+                    <small>Formatos aceptados: PDF, DOC, DOCX (Máximo 3 archivos, 5MB cada uno)</small>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="terminos" required>
+                        Acepto los <a href="#" onclick="mostrarTerminos()">términos y condiciones</a> y autorizo el uso de mi información para fines de la plataforma
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn btn-block">Enviar Solicitud de Colaborador</button>
+            </form>
+            
+            <div class="proceso-colaborador">
+                <h3>Proceso de Aprobación:</h3>
+                <div class="pasos">
+                    <div class="paso">
+                        <span class="numero">1</span>
+                        <p>Envía tu solicitud</p>
+                    </div>
+                    <div class="paso">
+                        <span class="numero">2</span>
+                        <p>Revisión por nuestro equipo</p>
+                    </div>
+                    <div class="paso">
+                        <span class="numero">3</span>
+                        <p>Entrevista (si es necesario)</p>
+                    </div>
+                    <div class="paso">
+                        <span class="numero">4</span>
+                        <p>Aprobación y acceso a la plataforma</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 CHILDFUND - Plataforma para Emprendedores</p>
+        </div>
+    </footer>
+
+    <!-- Chatbot IA -->
+    <div id="chatbot">
+        <div id="chatbot-toggle" onclick="toggleChat()">
+            <span>IA Asistente</span>
+        </div>
+        <div id="chat-window">
+            <div id="chat-header">
+                <h3>Asistente IA</h3>
+                <button id="close-chat" onclick="toggleChat()">×</button>
+            </div>
+            <div id="chat-messages">
+                <div class="message bot-message">
+                    <p>¡Hola! ¿Interesado en ser colaborador? Puedo ayudarte a completar tu solicitud.</p>
+                </div>
+            </div>
+            <div id="chat-input-container">
+                <input type="text" id="chat-input" placeholder="Escribe tu pregunta...">
+                <button id="send-button" onclick="sendMessage()">Enviar</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+    <script>
+        // Funciones específicas para colaborador.html
+        function mostrarTerminos() {
+            const terminos = `
+TÉRMINOS Y CONDICIONES PARA COLABORADORES
+=========================================
+
+1. ACEPTACIÓN DE TÉRMINOS
+Al registrarte como colaborador, aceptas estos términos y condiciones.
+
+2. RESPONSABILIDADES DEL COLABORADOR
+- Proporcionar información veraz y actualizada
+- Mantener un comportamiento profesional
+- Respetar la confidencialidad de la información
+- Cumplir con los compromisos adquiridos
+
+3. DERECHOS DEL COLABORADOR
+- Acceso a la plataforma de colaboradores
+- Visibilidad en nuestra comunidad
+- Posibilidad de monetizar servicios
+- Soporte técnico y operativo
+
+4. USO DE LA INFORMACIÓN
+Tu información será utilizada exclusivamente para:
+- Conectarte con emprendedores adecuados
+- Promover tus servicios en la plataforma
+- Mejorar nuestra oferta de valor
+- Comunicaciones relacionadas con la plataforma
+
+5. PROPIEDAD INTELECTUAL
+Los materiales que desarrolles para la plataforma serán de tu propiedad, pero nos concedes licencia para su uso en la plataforma.
+
+¿Aceptas estos términos?
+            `;
+            
+            if (confirm(terminos + '\n\n¿Aceptas los términos y condiciones?')) {
+                document.querySelector('input[name="terminos"]').checked = true;
+            }
+        }
+        
+        // Sobrescribir la función procesarColaborador para incluir más campos
+        const originalProcesarColaborador = window.procesarColaborador;
+        window.procesarColaborador = function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const colaboradorInfo = {
+                nombreCompleto: formData.get('nombre-completo'),
+                email: formData.get('email'),
+                telefono: formData.get('telefono'),
+                experiencia: formData.get('experiencia'),
+                especialidad: formData.get('especialidad'),
+                dedicacion: formData.get('dedicacion'),
+                talleres: formData.get('talleres'),
+                experienciaPrevia: formData.get('experiencia-previa'),
+                linkedin: formData.get('linkedin'),
+                fechaSolicitud: new Date().toISOString().split('T')[0],
+                rol: 'colaborador',
+                estado: 'pendiente'
+            };
+            
+            // Guardar en localStorage
+            let userData = JSON.parse(localStorage.getItem('childfundUser')) || {};
+            userData = { ...userData, ...colaboradorInfo };
+            localStorage.setItem('childfundUser', JSON.stringify(userData));
+            
+            // Simular envío de documentos
+            const documentosInput = document.getElementById('documentos');
+            if (documentosInput.files.length > 0) {
+                alert(`Se han adjuntado ${documentosInput.files.length} documento(s)`);
+            }
+            
+            alert('¡Solicitud de colaborador enviada con éxito! Nos pondremos en contacto contigo en un plazo de 3-5 días hábiles.');
+            
+            // Redirigir al inicio
+            window.location.href = 'index.html';
+        };
+        
+        // Estilos adicionales para colaborador
+        const style = document.createElement('style');
+        style.textContent = `
+            .subtitle {
+                text-align: center;
+                color: #666;
+                margin-bottom: 30px;
+                font-size: 1.1rem;
+            }
+            
+            .beneficios-colaborador {
+                background: #f0f8f0;
+                padding: 20px;
+                border-radius: 8px;
+                margin-bottom: 30px;
+                border-left: 4px solid #4CAF50;
+            }
+            
+            .beneficios-colaborador h3 {
+                color: #2E7D32;
+                margin-bottom: 15px;
+            }
+            
+            .beneficios-colaborador ul {
+                list-style: none;
+                padding: 0;
+            }
+            
+            .beneficios-colaborador li {
+                padding: 5px 0;
+                font-size: 0.95rem;
+            }
+            
+            .proceso-colaborador {
+                margin-top: 40px;
+                padding: 25px;
+                background: #f8f9fa;
+                border-radius: 8px;
+            }
+            
+            .proceso-colaborador h3 {
+                text-align: center;
+                color: #4CAF50;
+                margin-bottom: 25px;
+            }
+            
+            .pasos {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 20px;
+            }
+            
+            .paso {
+                text-align: center;
+                padding: 20px;
+                background: white;
+                border-radius: 8px;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            
+            .numero {
+                display: block;
+                width: 40px;
+                height: 40px;
+                background: #4CAF50;
+                color: white;
+                border-radius: 50%;
+                line-height: 40px;
+                margin: 0 auto 10px;
+                font-weight: bold;
+            }
+            
+            .paso p {
+                margin: 0;
+                font-size: 0.9rem;
+                color: #666;
+            }
+            
+            @media (max-width: 768px) {
+                .pasos {
+                    grid-template-columns: 1fr;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comentarios - CHILDFUND</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>CHILDFUND</h1>
+            <p>Plataforma para Emprendedores con IA</p>
+        </div>
+    </header>
+    
+    <nav class="main-nav">
+        <div class="container">
+            <a href="index.html">Inicio</a>
+            <a href="registro.html">Registro</a>
+            <a href="diagnostico.html">Diagnóstico</a>
+            <a href="comentarios.html" class="active">Comentarios</a>
+            <a href="perfil.html">Perfil</a>
+            <a href="notificaciones.html">Notificaciones</a>
+            <a href="colaborador.html">Colaborador</a>
+        </div>
+    </nav>
+    
+    <main class="container">
+        <div class="form-container">
+            <h1>Comentarios y Recomendaciones</h1>
+            <p>Comparte tus dudas, experiencias y recibe respuestas de nuestra IA y la comunidad.</p>
+            
+            <div id="lista-comentarios">
+                <!-- Los comentarios se cargan dinámicamente con JavaScript -->
+                <div class="comentario">
+                    <div class="comentario-header">
+                        <span>Ana García</span>
+                        <span>15/11/2023</span>
+                    </div>
+                    <p>¿Alguien tiene experiencia con marketing digital para pequeños negocios? Me gustaría saber qué estrategias han funcionado.</p>
+                    <div class="respuesta-ia">
+                        <strong>IA:</strong> Te recomiendo empezar con redes sociales locales y marketing de contenidos. También puedes revisar nuestros talleres de marketing digital.
+                    </div>
+                </div>
+                
+                <div class="comentario">
+                    <div class="comentario-header">
+                        <span>Carlos Mendoza</span>
+                        <span>14/11/2023</span>
+                    </div>
+                    <p>Excelente plataforma para emprendedores. La IA me ayudó a identificar áreas de mejora en mi negocio.</p>
+                    <div class="respuesta-ia">
+                        <strong>IA:</strong> ¡Gracias por tus comentarios Carlos! Nos alegra saber que la plataforma te está siendo útil. ¿Hay algún tema específico en el que te gustaría profundizar?
+                    </div>
+                </div>
+            </div>
+            
+            <form id="comentario-form">
+                <div class="form-group">
+                    <label for="comentario">Tu comentario o pregunta:</label>
+                    <textarea id="comentario" name="comentario" placeholder="Escribe tu duda, experiencia o recomendación..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-block">Publicar Comentario</button>
+            </form>
+            
+            <div class="sugerencias">
+                <h3>Preguntas Sugeridas:</h3>
+                <div class="sugerencia-chips">
+                    <span class="chip" onclick="usarSugerencia('¿Cómo puedo mejorar mi plan de negocios?')">Plan de negocios</span>
+                    <span class="chip" onclick="usarSugerencia('¿Qué herramientas gratuitas recomiendan para emprendedores?')">Herramientas gratuitas</span>
+                    <span class="chip" onclick="usarSugerencia('¿Cómo encontrar clientes para un negocio nuevo?')">Encontrar clientes</span>
+                    <span class="chip" onclick="usarSugerencia('¿Qué errores comunes debo evitar al empezar?')">Errores comunes</span>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 CHILDFUND - Plataforma para Emprendedores</p>
+        </div>
+    </footer>
+
+    <!-- Chatbot IA -->
+    <div id="chatbot">
+        <div id="chatbot-toggle" onclick="toggleChat()">
+            <span>IA Asistente</span>
+        </div>
+        <div id="chat-window">
+            <div id="chat-header">
+                <h3>Asistente IA</h3>
+                <button id="close-chat" onclick="toggleChat()">×</button>
+            </div>
+            <div id="chat-messages">
+                <div class="message bot-message">
+                    <p>¡Hola! En esta sección puedes compartir tus dudas y experiencias con otros emprendedores.</p>
+                </div>
+            </div>
+            <div id="chat-input-container">
+                <input type="text" id="chat-input" placeholder="Escribe tu pregunta...">
+                <button id="send-button" onclick="sendMessage()">Enviar</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+    <script>
+        // Funciones específicas para comentarios.html
+        function usarSugerencia(texto) {
+            document.getElementById('comentario').value = texto;
+            document.getElementById('comentario').focus();
+        }
+        
+        // Estilos adicionales para chips
+        const style = document.createElement('style');
+        style.textContent = `
+            .sugerencias {
+                margin-top: 30px;
+                padding: 20px;
+                background: #f8f9fa;
+                border-radius: 8px;
+            }
+            
+            .sugerencia-chips {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+                margin-top: 10px;
+            }
+            
+            .chip {
+                background: #e3f2fd;
+                color: #1976d2;
+                padding: 8px 16px;
+                border-radius: 20px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                font-size: 0.9rem;
+                border: 1px solid #bbdefb;
+            }
+            
+            .chip:hover {
+                background: #bbdefb;
+                transform: translateY(-2px);
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
