@@ -121,6 +121,28 @@ function sendMessage() {
         console.error('Fetch error:', error);
         addMessage('Error de red. Revisa la conexión.', 'bot');
     });
+    .then(response => {
+        // Verifica si la solicitud HTTP fue exitosa (código 200)
+        if (response.ok) {
+            // AHORA PROCESAMOS LA RESPUESTA JSON REAL DE N8N
+            return response.json(); 
+        } else {
+            addMessage('Error al conectar con el servidor.', 'bot');
+            throw new Error('Server response not ok'); // Lanza un error para ser capturado por .catch
+        }
+    })
+    .then(data => {
+        // 'data' es el JSON que N8N te envía (ej: { "response_message": "..." })
+        const iaResponseText = data.response_message || 'Asistente IA sin respuesta específica.';
+        
+        // Muestra la respuesta REAL de la IA en el chat:
+        addMessage(iaResponseText, 'bot');
+    })
+    .catch(error => {
+        console.error('Fetch error:', error);
+        addMessage('Error de red o CORS. Revisa la conexión.', 'bot');
+    });
+} // Final de sendMessage()
 }
 
 function addMessage(text, sender) {
@@ -544,3 +566,4 @@ function simularActualizacionIA() {
     localStorage.setItem('childfundNotificaciones', JSON.stringify(notificaciones));
 
 }
+
