@@ -93,11 +93,34 @@ function sendMessage() {
     addMessage(message, 'user');
     input.value = '';
     
-    // Simular procesamiento de IA
-    setTimeout(() => {
-        const response = responderIA(message);
-        addMessage(response, 'bot');
-    }, 1000);
+// URL de tu Webhook N8N (Asegúrate de usar la URL correcta)
+    const n8nWebhookUrl = 'https://israelfuentes.app.n8n.cloud/webhook-test/Innova';
+
+    // Realizar la solicitud POST a N8N
+    fetch(n8nWebhookUrl, {
+        method: 'POST', // Usamos POST
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            // Datos que se enviarán a N8N
+            user_question: message,
+            user_name: userData.nombre || 'Usuario Anónimo', // Usa userData que ya está disponible
+            timestamp: new Date().toISOString()
+        })
+    })
+    .then(response => {
+        // Muestra un mensaje de confirmación al usuario
+        if (response.ok) {
+            addMessage('Mensaje enviado al servidor. Un asistente te responderá pronto.', 'bot');
+        } else {
+            addMessage('Error al conectar con el servidor.', 'bot');
+        }
+    })
+    .catch(error => {
+        console.error('Fetch error:', error);
+        addMessage('Error de red. Revisa la conexión.', 'bot');
+    });
 }
 
 function addMessage(text, sender) {
@@ -519,4 +542,5 @@ function simularActualizacionIA() {
     
     notificaciones.unshift(nuevaNotificacion);
     localStorage.setItem('childfundNotificaciones', JSON.stringify(notificaciones));
+
 }
